@@ -1,0 +1,25 @@
+# Configuracion de la aplicacion del catalogo de productos.
+# Las credenciales se leen de variables de entorno para no versionar secretos.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: catalogo-productos
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/catalogo}
+    username: ${DB_USERNAME:catalogo}
+    password: ${DB_PASSWORD:catalogo}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+logging:
+  level:
+    com.pragma: INFO
